@@ -1,0 +1,16 @@
+<div class="brand">
+  <div class="brand-icon">♻</div>
+  <div>Waste Report<br>System</div>
+</div>
+<nav class="nav">
+  <a class="{{ 'active' if active_page == 'dashboard' else '' }}" href="{{ url_for('dashboard.index') }}">⌂ Dashboard</a>
+  <a class="{{ 'active' if active_page == 'daily' else '' }}" href="{{ url_for('daily.index') }}">▣ รายงานรายวัน</a>
+  <a class="{{ 'active' if active_page == 'monthly' else '' }}" href="{{ url_for('monthly.index') }}">▥ รายงานรายเดือน</a>
+</nav>
+<div class="qr-box">
+  <div class="qr">QR</div>
+  <strong>QR Code</strong>
+  <span>สแกนเพื่อกรอกข้อมูล</span>
+  <a class="form-link" href="{{ config.GOOGLE_FORM_URL }}" target="_blank" rel="noreferrer">↗ เปิด Google Form</a>
+</div>
+<footer>Waste Report System<br>v1.0.0<br><br>© 2026 All rights reserved.</footer>

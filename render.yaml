@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: waste-report-system
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        sync: false
+      - key: GOOGLE_SHEET_ID
+        value: 1xvAhrlZYO9Jw0zwt2cQl3lNPqv9EdDN6zDEx8pBS8uQ
+      - key: GOOGLE_SHEET_GID
+        value: "1839346237"
+      - key: GOOGLE_FORM_URL
+        sync: false
+      - key: CACHE_TTL_SECONDS
+        value: "120"

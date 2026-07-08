@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head">
+  <div><h1>รายงานรายเดือน</h1><p>สรุปปริมาณขยะรวมตามร้านค้าในเดือนที่เลือก</p></div>
+  <form method="get" class="month-form"><input type="month" name="month" value="{{ report.selected_month }}"><button class="btn">ค้นหา</button></form>
+</header>
+<section class="kpi-grid">
+  {% with title="ขยะอินทรีย์", value=report.summary.organic, icon="☘", color="green", trend="รวมของเดือน" %}{% include "components/kpi_card.html" %}{% endwith %}
+  {% with title="ขยะรีไซเคิล", value=report.summary.recycle, icon="♻", color="blue", trend="รวมของเดือน" %}{% include "components/kpi_card.html" %}{% endwith %}
+  {% with title="ขยะทั่วไป", value=report.summary.general, icon="▥", color="purple", trend="รวมของเดือน" %}{% include "components/kpi_card.html" %}{% endwith %}
+  {% with title="อื่นๆ", value=report.summary.other, icon="◈", color="orange", trend="รวมของเดือน" %}{% include "components/kpi_card.html" %}{% endwith %}
+  {% with title="รวมทั้งหมด", value=report.summary.total, icon="♥", color="green", trend=report.raw_records|length ~ " รายการ" %}{% include "components/kpi_card.html" %}{% endwith %}
+</section>
+<section class="panel chart">
+  <h2>สรุปยอดรวมตามร้านค้า</h2>
+  <div class="bars">
+  {% for row in report.chart_rows %}
+    <div class="bar-row"><span>{{ row.store }}</span><meter min="0" max="{{ report.summary.total or 1 }}" value="{{ row.total }}"></meter><b>{{ "{:,.0f}".format(row.total) }} kg</b></div>
+  {% else %}
+    <p class="empty">ยังไม่มีข้อมูลในเดือนนี้</p>
+  {% endfor %}
+  </div>
+</section>
+{% set records = report.records %}
+{% include "components/monthly_store_table.html" %}
+{% endblock %}

@@ -1,0 +1,16 @@
+<section class="panel filter-panel">
+  <div>
+    <h2>ค้นหาข้อมูล</h2>
+    <p>เลือกวันที่ หรือค้นหาตามชื่อร้านค้า</p>
+  </div>
+  <button class="btn" type="button" data-refresh>⟳ รีเฟรช</button>
+  <form method="get" class="filters">
+    <label>วันที่
+      <input type="date" name="date" value="{{ report.selected_date }}">
+    </label>
+    <label>ค้นหาร้านค้า
+      <input type="search" name="store" value="{{ store }}" placeholder="พิมพ์ชื่อร้านค้า...">
+    </label>
+    <button class="btn" type="submit">ค้นหา</button>
+  </form>
+</section>

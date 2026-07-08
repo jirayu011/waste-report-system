@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head">
+  <div><h1>Dashboard</h1><p>ภาพรวมข้อมูลขยะจากร้านค้าทั้งหมด</p></div>
+  <button class="btn" type="button" data-refresh>⟳ รีเฟรชข้อมูล</button>
+</header>
+<section class="kpi-grid">
+  {% with title="ขยะอินทรีย์", value=report.summary.organic, icon="☘", color="green", trend="ข้อมูลรวมทั้งหมด" %}{% include "components/kpi_card.html" %}{% endwith %}
+  {% with title="ขยะรีไซเคิล", value=report.summary.recycle, icon="♻", color="blue", trend="ข้อมูลรวมทั้งหมด" %}{% include "components/kpi_card.html" %}{% endwith %}
+  {% with title="ขยะทั่วไป", value=report.summary.general, icon="▥", color="purple", trend="ข้อมูลรวมทั้งหมด" %}{% include "components/kpi_card.html" %}{% endwith %}
+  {% with title="อื่นๆ", value=report.summary.other, icon="◈", color="orange", trend="ข้อมูลรวมทั้งหมด" %}{% include "components/kpi_card.html" %}{% endwith %}
+  {% with title="รวมทั้งหมด", value=report.summary.total, icon="♥", color="green", trend=report.store_count ~ " ร้านค้า" %}{% include "components/kpi_card.html" %}{% endwith %}
+</section>
+<section class="panel chart">
+  <h2>รายงานเดือนปัจจุบันตามร้านค้า</h2>
+  <div class="bars">
+    {% for row in report.monthly.chart_rows %}
+      <div class="bar-row"><span>{{ row.store }}</span><meter min="0" max="{{ report.monthly.summary.total or 1 }}" value="{{ row.total }}"></meter><b>{{ "{:,.0f}".format(row.total) }} kg</b></div>
+    {% else %}
+      <p class="empty">ยังไม่มีข้อมูลของเดือนนี้</p>
+    {% endfor %}
+  </div>
+</section>
+{% set records = report.latest_records %}
+{% include "components/table_card.html" %}
+{% endblock %}

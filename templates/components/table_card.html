@@ -1,0 +1,41 @@
+<section class="panel">
+  <div class="table-head">
+    <h2>รายการร้านค้า</h2>
+    <button class="btn" type="button" data-export>▣ ส่งออก Excel</button>
+    <span>ทั้งหมด {{ records|length }} รายการ</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>วันที่</th>
+          <th>ร้านค้า</th>
+          <th>ขยะอินทรีย์ (kg)</th>
+          <th>ขยะรีไซเคิล (kg)</th>
+          <th>ขยะทั่วไป (kg)</th>
+          <th>อื่นๆ (kg)</th>
+          <th>รวม (kg)</th>
+          <th>เวลา</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in records %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ row.date }}</td>
+          <td>{{ row.store }}</td>
+          <td>{{ "{:,.0f}".format(row.organic) }}</td>
+          <td>{{ "{:,.0f}".format(row.recycle) }}</td>
+          <td>{{ "{:,.0f}".format(row.general) }}</td>
+          <td>{{ "{:,.0f}".format(row.other) }}</td>
+          <td><span class="pill">{{ "{:,.0f}".format(row.total) }} kg</span></td>
+          <td>{{ row.time }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="empty">ไม่พบข้อมูลตามเงื่อนไขที่เลือก</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>

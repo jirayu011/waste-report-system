@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head">
+  <div><h1>รายงานรายวัน</h1><p>สรุปรายงานปริมาณขยะประจำวันที่เลือก</p></div>
+  <div class="clock"><span>{{ report.selected_date }}</span><span id="clock">--:--:--</span></div>
+</header>
+<section class="kpi-grid">
+  {% with title="ขยะอินทรีย์", value=report.summary.organic, icon="☘", color="green", trend="รวมของวันนี้" %}{% include "components/kpi_card.html" %}{% endwith %}
+  {% with title="ขยะรีไซเคิล", value=report.summary.recycle, icon="♻", color="blue", trend="รวมของวันนี้" %}{% include "components/kpi_card.html" %}{% endwith %}
+  {% with title="ขยะทั่วไป", value=report.summary.general, icon="▥", color="purple", trend="รวมของวันนี้" %}{% include "components/kpi_card.html" %}{% endwith %}
+  {% with title="อื่นๆ", value=report.summary.other, icon="◈", color="orange", trend="รวมของวันนี้" %}{% include "components/kpi_card.html" %}{% endwith %}
+  {% with title="รวมทั้งหมด", value=report.summary.total, icon="♥", color="green", trend=report.summary.count ~ " รายการ" %}{% include "components/kpi_card.html" %}{% endwith %}
+</section>
+{% include "components/filter_card.html" %}
+{% set records = report.records %}
+{% include "components/table_card.html" %}
+{% endblock %}
