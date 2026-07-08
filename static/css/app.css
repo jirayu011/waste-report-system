@@ -70,6 +70,16 @@ body {
   border-radius: 7px;
   font-weight: 900;
 }
+.qr-image {
+  width: 146px;
+  height: 146px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 6px;
+  background: white;
+  border: 8px solid white;
+  border-radius: 7px;
+}
 .qr-box span, footer { color: rgba(255,255,255,.82); font-size: 13px; }
 footer { margin-top: auto; padding: 28px 20px; text-align: center; border-top: 1px solid rgba(255,255,255,.14); }
 

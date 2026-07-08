@@ -8,7 +8,7 @@
   <a class="{{ 'active' if active_page == 'monthly' else '' }}" href="{{ url_for('monthly.index') }}">▥ รายงานรายเดือน</a>
 </nav>
 <div class="qr-box">
-  <div class="qr">QR</div>
+  <img class="qr-image" src="{{ url_for('static', filename='img/google-form-qr.png') }}" alt="QR Code สำหรับ Google Form">
   <strong>QR Code</strong>
   <span>สแกนเพื่อกรอกข้อมูล</span>
   <a class="form-link" href="{{ config.GOOGLE_FORM_URL }}" target="_blank" rel="noreferrer">↗ เปิด Google Form</a>
