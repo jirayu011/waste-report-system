@@ -22,11 +22,11 @@
         <tr>
           <td>{{ loop.index }}</td>
           <td>{{ row.store }}</td>
-          <td>{{ "{:,.0f}".format(row.organic) }}</td>
-          <td>{{ "{:,.0f}".format(row.recycle) }}</td>
-          <td>{{ "{:,.0f}".format(row.general) }}</td>
-          <td>{{ "{:,.0f}".format(row.other) }}</td>
-          <td><span class="pill">{{ "{:,.0f}".format(row.total) }} kg</span></td>
+          <td>{{ "{:,.2f}".format(row.organic).rstrip('0').rstrip('.') }}</td>
+          <td>{{ "{:,.2f}".format(row.recycle).rstrip('0').rstrip('.') }}</td>
+          <td>{{ "{:,.2f}".format(row.general).rstrip('0').rstrip('.') }}</td>
+          <td>{{ "{:,.2f}".format(row.other).rstrip('0').rstrip('.') }}</td>
+          <td><span class="pill">{{ "{:,.2f}".format(row.total).rstrip('0').rstrip('.') }} kg</span></td>
         </tr>
         {% else %}
         <tr><td colspan="7" class="empty">ยังไม่มีข้อมูลในเดือนนี้</td></tr>

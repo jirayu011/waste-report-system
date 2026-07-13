@@ -2,7 +2,7 @@
   <div class="kpi-icon">{{ icon }}</div>
   <div>
     <h3>{{ title }}</h3>
-    <p><strong>{{ "{:,.0f}".format(value) }}</strong> kg</p>
+    <p><strong>{{ "{:,.2f}".format(value).rstrip('0').rstrip('.') }}</strong> kg</p>
     <span>{{ trend }}</span>
   </div>
 </article>

@@ -15,7 +15,7 @@
   <h2>สรุปยอดรวมตามร้านค้า</h2>
   <div class="bars">
   {% for row in report.chart_rows %}
-    <div class="bar-row"><span>{{ row.store }}</span><meter min="0" max="{{ report.summary.total or 1 }}" value="{{ row.total }}"></meter><b>{{ "{:,.0f}".format(row.total) }} kg</b></div>
+    <div class="bar-row"><span>{{ row.store }}</span><meter min="0" max="{{ report.summary.total or 1 }}" value="{{ row.total }}"></meter><b>{{ "{:,.2f}".format(row.total).rstrip('0').rstrip('.') }} kg</b></div>
   {% else %}
     <p class="empty">ยังไม่มีข้อมูลในเดือนนี้</p>
   {% endfor %}
